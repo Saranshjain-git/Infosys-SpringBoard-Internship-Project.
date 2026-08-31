@@ -29,9 +29,21 @@ app.use(helmet({
 }));
 
 // Enable CORS
+const allowedOrigins = [
+  'https://infosys-springboard-intenship-project.netlify.app'
+];
+
 app.use(cors({
-  origin: 'https://infosys-springboard-intenship-project.netlify.app',
-  credentials: true
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 // HTTP Request logging
