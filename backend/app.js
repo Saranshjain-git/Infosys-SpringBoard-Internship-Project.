@@ -29,7 +29,10 @@ app.use(helmet({
 }));
 
 // Enable CORS
-app.use(cors());
+app.use(cors({
+  origin: 'https://infosys-springboard-intenship-project.netlify.app',
+  credentials: true
+}));
 
 // HTTP Request logging
 if (process.env.NODE_ENV === 'development') {
